@@ -1,0 +1,15 @@
+{
+    "id": "com.vince.hdflappybird",
+    "version": "1.0.0",
+    "vendor": "Vince",
+    "type": "web",
+    "main": "index.html",
+    "title": "Flappy Bird HD",
+    "icon": "icon.png",
+    "largeIcon": "largeIcon.png",
+    "width": 1920,
+    "height": 1080,
+    "resolution": "1920x1080",
+    "transparent": false,
+    "bgColor": "#70c5ce"
+}
