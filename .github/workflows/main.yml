@@ -1,4 +1,4 @@
-name: Build the App
+name: Build the app
 
 on:
   push:
@@ -18,7 +18,7 @@ jobs:
         find staging -type f | sort
 
     - name: Upload app bundle artifact
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: flappy-bird-hd-webos
         path: staging/
