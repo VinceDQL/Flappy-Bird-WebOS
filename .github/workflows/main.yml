@@ -1,4 +1,4 @@
-name: CI
+name: Build the App
 
 on:
   push:
@@ -10,9 +10,16 @@ jobs:
     steps:
     - name: Checkout
       uses: actions/checkout@v3
-    - name: Setup Node
-      uses: actions/setup-node@v3
+
+    - name: Stage app assets for IPK packaging
+      run: |
+        mkdir -p staging
+        cp -r index.html style.css game.js img audio appinfo.json staging/
+        find staging -type f | sort
+
+    - name: Upload app bundle artifact
+      uses: actions/upload-artifact@v3
       with:
-        node-version: '20'
-    - name: Build
-      run: echo "Build step"
+        name: flappy-bird-hd-webos
+        path: staging/
+        retention-days: 30
